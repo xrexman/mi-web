@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>M&D CONSTRUCTIONS</title>
+  <title>M&D CONSTRUCCIONES MEDRANO</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -191,16 +191,16 @@
 <body>
 
   <header>
-    <h1>M&D CONSTRUCTIONS</h1>
+    <h1>M&D CONSTRUCCIONES MEDRANO</h1>
   </header>
 
   <div class="banner-contenedor">
-    <img src="imag/obra1.jpg" alt="Obra civil M&D CONSTRUCTIONS" class="banner-obra">
-    <img src="imag/logo.jpg" alt="Sello M&D CONSTRUCTIONS" class="sello-agua">
+    <img src="imag/obra1.jpg" alt="Obra civil M&D CONSTRUCCIONES MEDRANO" class="banner-obra">
+    <img src="imag/logo.jpg" alt="Sello M&D CONSTRUCCIONES MEDRANO" class="sello-agua">
   </div>
 
   <div class="contenido">
-    <p>Construcción, remodelaciones y obras civiles con calidad y garantía.</p>
+    <p>M&D CONSTRUCCIONES MEDRANO: construcción, remodelaciones y obras civiles con calidad y garantía.</p>
 
     <h2>Nuestros Servicios</h2>
     <ul>
@@ -215,7 +215,6 @@
     <p>Muy pronto podrás ver aquí el avance y acabado de nuestros trabajos en campo.</p>
 
     <div class="galeria-videos">
-      <!-- Espacio 1: Cuando tengas el video, reemplaza el div.marco-video por tu <video> o <iframe> -->
       <div class="tarjeta-video">
         <div class="marco-video">
           <span class="icono-play">▶</span>
@@ -225,7 +224,6 @@
         <p>Próximamente video del proceso constructivo.</p>
       </div>
 
-      <!-- Espacio 2 -->
       <div class="tarjeta-video">
         <div class="marco-video">
           <span class="icono-play">▶</span>
@@ -235,7 +233,6 @@
         <p>Próximamente video de acabados en campo.</p>
       </div>
 
-      <!-- Espacio 3 -->
       <div class="tarjeta-video">
         <div class="marco-video">
           <span class="icono-play">▶</span>
@@ -254,7 +251,17 @@
 
       <input type="text" id="ubicacionCliente" class="campo-form" placeholder="¿En qué lugar o ubicación está tu servicio u obra?">
 
-      <input type="text" id="tipoServicioCliente" class="campo-form" placeholder="¿Qué tipo de servicio es? Escribe aquí">
+      <select id="seleccionServicio" class="campo-form">
+        <option value="">Selecciona un servicio de M&D CONSTRUCCIONES MEDRANO...</option>
+        <option value="Construcción de viviendas y edificios">Construcción de viviendas y edificios</option>
+        <option value="Remodelaciones y acabados">Remodelaciones y acabados</option>
+        <option value="Estructuras y obras civiles">Estructuras y obras civiles</option>
+        <option value="Veredas, sardineles: sumergidos y aperaltados">Veredas, sardineles: sumergidos y aperaltados</option>
+        <option value="Muros de contención, canaletas, etc.">Muros de contención, canaletas, etc.</option>
+        <option value="Otro servicio">Otro servicio (especificar abajo)</option>
+      </select>
+
+      <input type="text" id="tipoServicioCliente" class="campo-form" placeholder="Detalle adicional o tipo de servicio (opcional si elegiste arriba)">
 
       <input type="tel" id="celularCliente" class="campo-form" placeholder="Tu número de WhatsApp (9 dígitos)" maxlength="9">
 
@@ -267,6 +274,7 @@
     const btnWhatsapp = document.getElementById("btnWhatsapp");
     const inputDni = document.getElementById("dniCliente");
     const inputUbicacion = document.getElementById("ubicacionCliente");
+    const selectServicio = document.getElementById("seleccionServicio");
     const inputTipoServicio = document.getElementById("tipoServicioCliente");
     const inputCelular = document.getElementById("celularCliente");
     const avisoForm = document.getElementById("avisoForm");
@@ -282,7 +290,8 @@
     btnWhatsapp.addEventListener("click", function () {
       const dni = inputDni.value.replace(/\D/g, "");
       const ubicacion = inputUbicacion.value.trim();
-      const tipoServicio = inputTipoServicio.value.trim();
+      const elegido = selectServicio.value.trim();
+      const detalle = inputTipoServicio.value.trim();
       const celular = inputCelular.value.replace(/\D/g, "");
 
       if (!/^\d{8}$/.test(dni)) {
@@ -297,9 +306,9 @@
         return;
       }
 
-      if (!tipoServicio) {
-        avisoForm.textContent = "Por favor, escribe qué tipo de servicio necesitas.";
-        inputTipoServicio.focus();
+      if (!elegido && !detalle) {
+        avisoForm.textContent = "Por favor, selecciona un servicio de la lista o escríbelo.";
+        selectServicio.focus();
         return;
       }
 
@@ -309,13 +318,22 @@
         return;
       }
 
+      let servicioFinal = elegido;
+      if (elegido === "Otro servicio") {
+        servicioFinal = detalle ? `Otro servicio: ${detalle}` : "Otro servicio";
+      } else if (elegido && detalle) {
+        servicioFinal = `${elegido} (${detalle})`;
+      } else if (!elegido && detalle) {
+        servicioFinal = detalle;
+      }
+
       avisoForm.textContent = "";
       const telefonoEmpresa = "51900090130";
       const mensaje =
-        `Hola M&D CONSTRUCTIONS, quiero consultar por un servicio.\n` +
+        `Hola M&D CONSTRUCCIONES MEDRANO, quiero consultar por un servicio.\n` +
         `• DNI: ${dni}\n` +
         `• Ubicación / lugar: ${ubicacion}\n` +
-        `• Servicio: ${tipoServicio}\n` +
+        `• Servicio: ${servicioFinal}\n` +
         `• Mi WhatsApp: ${celular}\n\n` +
         `En un momento les devuelvo el mensaje, quedo atento a su respuesta.`;
 
